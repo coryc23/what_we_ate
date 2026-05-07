@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fafaf9">
+<title>What we ate</title>
+
+<!-- Fonts: same set the design canvas uses, so visuals match exactly. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Caveat:wght@400;600;700&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Crimson+Pro:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="app-styles.css">
+
+<!-- Supabase JS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+
+<!-- App config (URL + publishable key + user→initial mapping) -->
+<script src="config.js"></script>
+
+<!-- React + Babel from CDN. Same versions the design canvas uses,
+     so JSX transforms identically here as it did in the prototype. -->
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div id="root"></div>
+
+<!-- Auth overlay + SupaStore + realtime channel.
+     Sets window.__currentUser, window.__SupaStore, etc.
+     When auth resolves and entries load, calls window.__bootstrap. -->
+<script src="supabase-client.js"></script>
+
+<!-- The React app. window.__bootstrap (defined inside app.jsx) is
+     what supabase-client.js calls after sign-in + initial fetch. -->
+<script type="text/babel" data-presets="react" src="app.jsx"></script>
+
+</body>
+</html>
