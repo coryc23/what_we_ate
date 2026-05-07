@@ -60,14 +60,11 @@
       }
       #auth-overlay .brand-mark {
         width: 44px; height: 44px;
-        border-radius: 12px;
-        background: #1f1d1a;
-        color: #faf7f2;
-        display: flex; align-items: center; justify-content: center;
-        font-family: 'Fraunces', serif;
-        font-style: italic; font-weight: 500;
-        font-size: 22px;
+        flex-shrink: 0;
+        color: #1f1d1a;
+        display: block;
       }
+      #auth-overlay .brand-mark svg { display: block; }
       #auth-overlay h1 {
         font-family: 'Fraunces', 'Times New Roman', serif;
         font-weight: 400; font-size: 22px; letter-spacing: -0.02em;
@@ -134,7 +131,14 @@
     </style>
     <div class="card">
       <div class="brand-row">
-        <div class="brand-mark">w</div>
+        <div class="brand-mark">
+          <svg width="44" height="44" viewBox="0 0 32 32" fill="none">
+            <path d="M16 14v14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M12 4v6a4 4 0 0 0 8 0V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 4v5M18 4v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 19c-3-2.5-5-3.5-5-6 0-1.5 1.2-2.5 2.5-2.5 1 0 1.8.5 2.5 1.5.7-1 1.5-1.5 2.5-1.5 1.3 0 2.5 1 2.5 2.5 0 2.5-2 3.5-5 6z" fill="#e35d3a"/>
+          </svg>
+        </div>
         <div>
           <h1>What we ate</h1>
           <div class="greeting">a household meal log</div>

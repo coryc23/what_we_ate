@@ -6,6 +6,17 @@
 <meta name="theme-color" content="#fafaf9">
 <title>What we ate</title>
 
+<!-- PWA -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16.png">
+<link rel="shortcut icon" href="/icons/favicon.ico">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="What we ate">
+
 <!-- Fonts: same set the design canvas uses, so visuals match exactly. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +48,19 @@
 <!-- The React app. window.__bootstrap (defined inside app.jsx) is
      what supabase-client.js calls after sign-in + initial fetch. -->
 <script type="text/babel" data-presets="react" src="app.jsx"></script>
+
+<!-- Service worker registration.
+     Only runs when served over HTTPS (so skipped during localhost
+     dev, and active only on the Vercel deployment). -->
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(err => {
+        console.warn('Service worker registration failed:', err);
+      });
+    });
+  }
+</script>
 
 </body>
 </html>

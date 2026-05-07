@@ -352,15 +352,16 @@ function Sidebar({ view, setView, onAdd, entries, mobile, currentUser, onSignOut
   );
 }
 
-function BrandMark() {
+function BrandMark({ size = 28 }) {
   return (
-    <div style={{
-      width: 26, height: 26, borderRadius: 6,
-      background: 'var(--mn-ink)', color: 'var(--mn-bg)',
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      fontFamily: 'Fraunces, serif', fontStyle: 'italic',
-      fontSize: 18, lineHeight: 1, paddingBottom: 1,
-    }}>w</div>
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none"
+         style={{ color: 'var(--mn-ink)', display: 'block' }}>
+      <path d="M16 14v14" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+      <path d="M12 4v6a4 4 0 0 0 8 0V4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M14 4v5M18 4v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M16 19c-3-2.5-5-3.5-5-6 0-1.5 1.2-2.5 2.5-2.5 1 0 1.8.5 2.5 1.5.7-1 1.5-1.5 2.5-1.5 1.3 0 2.5 1 2.5 2.5 0 2.5-2 3.5-5 6z"
+            fill="var(--mn-accent)"/>
+    </svg>
   );
 }
 
